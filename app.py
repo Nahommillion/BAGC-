@@ -159,7 +159,7 @@ def init_database():
         "hero_heading": "We Innovate, Construct & Elevate",
         "hero_text": "Birhanu Abebe General Contractor delivers building construction, road projects and water infrastructure with quality, safety and commitment.",
         "contact_heading": "Let us build something remarkable.", "contact_text": "Contact Birhanu Abebe General Contractor about building, road and civil construction projects.",
-        "contact_location": "Addis Ababa, Ethiopia", "contact_email": "", "contact_phone": "",
+        "contact_location": "Addis Ababa, Ethiopia", "contact_email": "abebeberhanu620@gmail.com", "contact_phone": "+251-91-127-6032 / +251-94-962-5758",
         "service1_title": "Fountain Works", "service1_text": "Fountain construction, water-feature works and finishing details designed for attractive public and private spaces.",
         "service2_title": "Finishing Works", "service2_text": "Interior and exterior finishing activities with attention to clean workmanship and detail.",
         "service3_title": "Construction Works", "service3_text": "General construction and civil works delivered with organized execution and quality control.",
@@ -192,6 +192,9 @@ def init_database():
         ("contact_email", "", defaults["contact_email"]),
     ):
         db.execute("UPDATE settings SET setting_value=? WHERE setting_key=? AND setting_value=?", (new_value, key, old_value))
+    # Populate the supplied BAGC contact details only when these fields are blank.
+    db.execute("UPDATE settings SET setting_value=? WHERE setting_key='contact_email' AND (setting_value IS NULL OR TRIM(setting_value)='')", (defaults["contact_email"],))
+    db.execute("UPDATE settings SET setting_value=? WHERE setting_key='contact_phone' AND (setting_value IS NULL OR TRIM(setting_value)='')", (defaults["contact_phone"],))
     db.commit()
     db.close()
 

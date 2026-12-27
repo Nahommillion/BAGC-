@@ -153,3 +153,10 @@ body{background:#fff;color:#173b68}.noise,.ambient{display:none}.site-header{bac
 .footer-sitemap .footer-links a{font-weight:700}
 .footer-social{align-items:center}
 .hero-frame>img{filter:grayscale(1) contrast(1.06)}
+
+/* BAGC social links: show recognizable compact symbols only in the footer. */
+.footer-social{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-start;padding-top:12px;padding-bottom:8px}
+.footer-social .social-icon-link{width:42px;height:42px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid #d8e2ed;border-radius:50%;background:#fff;color:#173b68!important;text-decoration:none}
+.footer-social .social-icon-link span{width:28px;height:28px;min-width:28px;border-radius:50%;display:grid;place-items:center;background:#123b70;color:#fff;font-size:14px;font-weight:900;line-height:1}
+.footer-social .social-icon-link:hover{border-color:#e65a00;transform:translateY(-2px)}
+.footer-social .social-icon-link small{display:none}
