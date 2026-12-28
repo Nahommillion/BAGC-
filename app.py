@@ -2,6 +2,7 @@ import os
 import json
 import sqlite3
 import uuid
+import re
 from datetime import datetime
 from functools import wraps
 
@@ -159,7 +160,7 @@ def init_database():
         "hero_heading": "We Innovate, Construct & Elevate",
         "hero_text": "Birhanu Abebe General Contractor delivers building construction, road projects and water infrastructure with quality, safety and commitment.",
         "contact_heading": "Let us build something remarkable.", "contact_text": "Contact Birhanu Abebe General Contractor about building, road and civil construction projects.",
-        "contact_location": "Addis Ababa, Ethiopia", "contact_email": "", "contact_phone": "",
+        "contact_location": "Addis Ababa, Ethiopia", "contact_email": "abebeberhanu620@gmail.com", "contact_phone": "+251-91-127-6032 / +251-94-962-5758",
         "service1_title": "Fountain Works", "service1_text": "Fountain construction, water-feature works and finishing details designed for attractive public and private spaces.",
         "service2_title": "Finishing Works", "service2_text": "Interior and exterior finishing activities with attention to clean workmanship and detail.",
         "service3_title": "Construction Works", "service3_text": "General construction and civil works delivered with organized execution and quality control.",
@@ -168,6 +169,9 @@ def init_database():
     }
     for key, value in defaults.items():
         db.execute("INSERT OR IGNORE INTO settings(setting_key,setting_value) VALUES(?,?)", (key, value))
+    # Populate contact details when empty, while preserving any values edited by the site owner.
+    for key in ("contact_location", "contact_email", "contact_phone"):
+        db.execute("UPDATE settings SET setting_value=? WHERE setting_key=? AND (setting_value IS NULL OR TRIM(setting_value)='')", (defaults[key], key))
     # Refresh only the old built-in copy; preserve anything edited by the site owner.
     for key, old_value, new_value in (
         ("about_heading", "Craftsmanship with a construction mindset.", defaults["about_heading"]),
@@ -409,7 +413,9 @@ def project_detail(project_id):
     if not row:
         return redirect(url_for("projects_page"))
     project = enrich_gallery([row])[0]
-    return render_template("project_detail.html", project=project, settings=public_settings())
+    project_category_key = category_key(project.get("category"))
+    category_service = next((item for item in public_services() if category_key(item["title"]) == project_category_key), None)
+    return render_template("project_detail.html", project=project, category_service=category_service, settings=public_settings())
 
 
 @app.route("/news")
@@ -664,13 +670,28 @@ def delete_message(message_id):
     return redirect(url_for("admin_dashboard"))
 
 
+def category_key(value):
+    """Normalize category names so singular/plural and punctuation variants match."""
+    words = re.findall(r"[a-z0-9]+", (value or "").lower())
+    normalized = []
+    for word in words:
+        if word.endswith("ies") and len(word) > 4:
+            word = word[:-3] + "y"
+        elif word.endswith("s") and not word.endswith("ss") and len(word) > 3:
+            word = word[:-1]
+        normalized.append(word)
+    return " ".join(normalized)
+
+
 @app.route("/services/<int:service_id>")
 def service_detail(service_id):
     db = get_db()
     service = db.execute("SELECT * FROM services WHERE id=? AND enabled=1", (service_id,)).fetchone()
     if not service:
         return redirect(url_for("home") + "#services")
-    rows = db.execute("SELECT * FROM projects WHERE lower(trim(category))=lower(trim(?)) ORDER BY id DESC", (service["title"],)).fetchall()
+    service_key = category_key(service["title"])
+    all_rows = db.execute("SELECT * FROM projects ORDER BY id DESC").fetchall()
+    rows = [row for row in all_rows if category_key(row["category"]) == service_key]
     projects = enrich_gallery(rows)
     return render_template("service_detail.html", service=service, projects=projects, settings=public_settings())
 

@@ -6,7 +6,10 @@
   <div class="container">
     <div class="eyebrow"><span></span> {{ project.category or 'PROJECT' }}</div>
     <h1>{{ project.title }}</h1>
+    <p><strong>Project Category:</strong> {{ project.category or 'General Construction' }}</p>
+    {% if category_service %}<p><strong>Category Description:</strong> {{ category_service.description }}</p>{% endif %}
     <p>{{ project.description or 'Project description will be updated soon.' }}</p>
+    {% if category_service %}<p><a class="btn btn-ghost" href="{{ url_for('service_detail', service_id=category_service.id) }}">View all {{ category_service.title }} projects →</a></p>{% endif %}
     {% if is_urban_corridor %}
     <p><strong>Client:</strong> Shaagar City Municipality &nbsp; | &nbsp; <strong>Consultant:</strong> Oromia Engineering Corporation</p>
     <p>This urban corridor development brings together cycle lanes, pedestrian walkways, cafés, public latrines, an amphitheatre, a fountain, landscaped green strips, smart poles, mini and multipurpose sports fields, and commercial shops.</p>

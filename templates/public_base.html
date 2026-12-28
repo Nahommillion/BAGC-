@@ -21,7 +21,7 @@
   </div>
   <div class="footer-recent-news"><h3>Recent News</h3>{% for item in footer_recent_news %}<p><a href="{{ url_for('news_detail', news_id=item.id) }}">{{ item.title }}</a></p>{% else %}<p>Company news and project updates will appear here when published.</p>{% endfor %}<a class="footer-all-news" href="{{ url_for('news_page') }}">View all news →</a>
   </div>
-  <div class="footer-contact"><h3>Contact Info</h3><p><strong>BIRHANU ABEBE GENERAL CONTRACTOR</strong></p><p>Phone: <a href="tel:{{ settings.get('contact_phone','+251 XXX XXX XXX')|replace(' ','') }}">{{ settings.get('contact_phone','+251 XXX XXX XXX') }}</a></p><p>Email: <a href="mailto:{{ settings.get('contact_email','') }}">{{ settings.get('contact_email','') }}</a></p><p>{{ settings.get('contact_location','Addis Ababa, Ethiopia') }}</p>
+  <div class="footer-contact"><h3>Contact Info</h3><p><strong>BIRHANU ABEBE GENERAL CONTRACTOR</strong></p><p>Phone: {% for phone_number in settings.get('contact_phone','+251-91-127-6032 / +251-94-962-5758').split('/') %}<a href="tel:{{ phone_number|trim|replace(' ','') }}">{{ phone_number|trim }}</a>{% if not loop.last %} / {% endif %}{% endfor %}</p><p>Email: <a href="mailto:{{ settings.get('contact_email','abebeberhanu620@gmail.com') }}">{{ settings.get('contact_email','abebeberhanu620@gmail.com') }}</a></p><p>{{ settings.get('contact_location','Addis Ababa, Ethiopia') }} · <a href="https://maps.app.goo.gl/AJhNb2ByEncNiDGT6" target="_blank" rel="noopener noreferrer">Get directions</a></p>
   </div>
 </div><div class="container footer-bottom"><span>© {{ current_year }} BIRHANU ABEBE GENERAL CONTRACTOR. All rights reserved.</span><span>Quality · Detail · Delivery</span></div></footer>
 {% endif %}
