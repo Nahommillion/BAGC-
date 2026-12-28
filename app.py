@@ -159,7 +159,7 @@ def init_database():
         "hero_heading": "We Innovate, Construct & Elevate",
         "hero_text": "Birhanu Abebe General Contractor delivers building construction, road projects and water infrastructure with quality, safety and commitment.",
         "contact_heading": "Let us build something remarkable.", "contact_text": "Contact Birhanu Abebe General Contractor about building, road and civil construction projects.",
-        "contact_location": "Addis Ababa, Ethiopia", "contact_email": "abebeberhanu620@gmail.com", "contact_phone": "+251-91-127-6032 / +251-94-962-5758",
+        "contact_location": "Addis Ababa, Ethiopia", "contact_email": "", "contact_phone": "",
         "service1_title": "Fountain Works", "service1_text": "Fountain construction, water-feature works and finishing details designed for attractive public and private spaces.",
         "service2_title": "Finishing Works", "service2_text": "Interior and exterior finishing activities with attention to clean workmanship and detail.",
         "service3_title": "Construction Works", "service3_text": "General construction and civil works delivered with organized execution and quality control.",
@@ -192,9 +192,16 @@ def init_database():
         ("contact_email", "", defaults["contact_email"]),
     ):
         db.execute("UPDATE settings SET setting_value=? WHERE setting_key=? AND setting_value=?", (new_value, key, old_value))
-    # Populate the supplied BAGC contact details only when these fields are blank.
-    db.execute("UPDATE settings SET setting_value=? WHERE setting_key='contact_email' AND (setting_value IS NULL OR TRIM(setting_value)='')", (defaults["contact_email"],))
-    db.execute("UPDATE settings SET setting_value=? WHERE setting_key='contact_phone' AND (setting_value IS NULL OR TRIM(setting_value)='')", (defaults["contact_phone"],))
+    # Add the Melka Nono corridor portfolio entry once, preserving existing project records.
+    corridor_title = "Melka Nono Roadside Corridor Development Project"
+    corridor_description = (
+        "The Melka Nono Roadside Corridor Development Project is an urban infrastructure and public-space development initiative commissioned by Shaagar City Municipality, with Oromia Engineering Corporation serving as the consultant. The project is designed to improve pedestrian and cycling accessibility, enhance the urban environment, promote recreation and support community and commercial activities. Its facilities include dedicated cycle lanes and pedestrian walkways, cafes, commercial shops, public latrines, an amphitheatre, a decorative fountain, landscaped green strips, smart streetlight poles, a mini sports field and a multipurpose sports field. By integrating mobility, landscaping, recreation and commercial amenities, the development contributes to a more attractive, functional and welcoming public environment for the local community.\n\nClient: Shaagar City Municipality\nConsultant: Oromia Engineering Corporation"
+    )
+    if not db.execute("SELECT 1 FROM projects WHERE title=?", (corridor_title,)).fetchone():
+        db.execute(
+            "INSERT INTO projects(title,category,description,image,images_json,status,created_at) VALUES(?,?,?,?,?,?,?)",
+            (corridor_title, "Urban Infrastructure", corridor_description, "", "[]", "Completed", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+        )
     db.commit()
     db.close()
 

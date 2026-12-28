@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: kmpe-plc-website
+    name: bagc-website
     runtime: python
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app
@@ -16,6 +16,6 @@ services:
       - key: DATA_DIR
         value: /var/data
     disk:
-      name: kmpe-plc-data
+      name: bagc-persistent-data
       mountPath: /var/data
       sizeGB: 1

@@ -24,8 +24,15 @@ python app.py
 
 Set `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `SECRET_KEY` in the environment before deployment. Do not use the development fallback password in production.
 
-## Render deployment and uploads
-The included `render.yaml` uses `/var/data` for the SQLite database and uploaded files and defines a persistent disk. In the Render service settings, confirm a persistent disk is actually attached and mounted at `/var/data`; if the existing Render service was created without the disk from this Blueprint, add/configure it there. Uploaded project images, company logo, news images, CV files and the SQLite database are stored under `DATA_DIR` and can be lost on redeploy if it points to an ephemeral filesystem.
+## Render persistent storage — required for saved admin edits
+
+Render web-service filesystems are temporary unless a Persistent Disk is attached. This app stores **all admin-entered content** (services, descriptions, statistics, clients, social links, news, projects, vacancies and contact details) in SQLite at `DATA_DIR/bagc.db`, and stores uploaded images/files in `DATA_DIR/uploads/`.
+
+For the existing live service at `bagc-5qks.onrender.com`, open **Render Dashboard → your BAGC web service → Disks** and attach a **Persistent Disk** mounted exactly at `/var/data` (1 GB is configured in `render.yaml`). Under **Environment**, set `DATA_DIR` to `/var/data`, then save and redeploy. Keep the same disk attached on future deploys. The `render.yaml` describes the disk for Blueprint deployments, but adding this file to GitHub does **not** automatically attach a disk to a service that was created manually.
+
+This version defaults to `/var/data` on Render when `DATA_DIR` is not set and prints a storage startup notice. If the persistent disk is not writable, the app will fail clearly rather than pretending uploaded content is safely persistent. Locally it uses the project `data/` directory.
+
+**Important:** A persistent disk protects changes going forward; it cannot recover content already lost from an ephemeral deployment. Back up any existing database/uploads before changing storage. If you already have important content in the current live instance, export or back it up before attaching/changing disks, then migrate it to `/var/data`.
 
 ## Admin usage
 1. Sign in at `/login`.
