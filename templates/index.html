@@ -5,7 +5,7 @@
 <header class="site-header" id="top">
   <div class="container nav-wrap">
     <a class="brand" href="#top" aria-label="BIRHANU ABEBE GENERAL CONTRACTOR home">
-      <img class="brand-logo" src="{{ url_for('static', filename='images/bagc-logo.jpg') }}" alt="BAGC logo">
+      <img class="brand-logo" src="{{ url_for('static', filename='images/bagc-logo-new.png') }}" alt="BAGC logo">
       <span><strong>BAGC</strong><small>GENERAL CONTRACTOR</small></span>
     </a>
     <button class="menu-toggle" aria-label="Open menu"></button>
@@ -147,7 +147,7 @@
 </section>
 </main>
 
-<footer class="footer"><div class="container footer-grid"><div><a class="brand" href="#top"><img class="brand-logo" src="{{ url_for('static', filename='images/bagc-logo.jpg') }}" alt="BAGC logo"><span><strong>BAGC</strong><small>GENERAL CONTRACTOR</small></span></a><p>Building · Roads · Canals · Bridges · Urban Corridors · Water Treatment · Community Services</p></div><div class="footer-links"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#news">News</a><a href="#vacancies">Vacancies</a><a href="#contact">Contact</a></div></div><div class="container footer-social">{% for key,label,icon in [('social_facebook','Facebook',''),('social_instagram','Instagram',''),('social_linkedin','LinkedIn',''),('social_telegram','Telegram',''),('social_youtube','YouTube','▶️'),('social_tiktok','TikTok','')] %}{% if settings.get(key) %}<a href="{{ settings.get(key) }}" target="_blank" rel="noopener noreferrer">{{ icon }} {{ label }}</a>{% endif %}{% endfor %}</div><div class="container footer-bottom"><span>© {{ current_year }} BIRHANU ABEBE GENERAL CONTRACTOR. All rights reserved.</span><span>Designed for a modern construction company.</span></div></footer>
+<footer class="footer"><div class="container footer-grid"><div><a class="brand" href="#top"><img class="brand-logo" src="{{ url_for('static', filename='images/bagc-logo-new.png') }}" alt="BAGC logo"><span><strong>BAGC</strong><small>GENERAL CONTRACTOR</small></span></a><p>Building · Roads · Canals · Bridges · Urban Corridors · Water Treatment · Community Services</p></div><div class="footer-links"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#news">News</a><a href="#vacancies">Vacancies</a><a href="#contact">Contact</a></div></div><div class="container footer-social">{% for key,label,icon in [('social_facebook','Facebook',''),('social_instagram','Instagram',''),('social_linkedin','LinkedIn',''),('social_telegram','Telegram',''),('social_youtube','YouTube','▶️'),('social_tiktok','TikTok','')] %}{% if settings.get(key) %}<a href="{{ settings.get(key) }}" target="_blank" rel="noopener noreferrer">{{ icon }} {{ label }}</a>{% endif %}{% endfor %}</div><div class="container footer-bottom"><span>© {{ current_year }} BIRHANU ABEBE GENERAL CONTRACTOR. All rights reserved.</span><span>Designed for a modern construction company.</span></div></footer>
 
 {% with messages = get_flashed_messages(with_categories=true) %}
   {% if messages %}<div class="toast-stack">{% for category, message in messages %}<div class="toast {{ category }}">{{ message }}<button onclick="this.parentElement.remove()">×</button></div>{% endfor %}</div>{% endif %}

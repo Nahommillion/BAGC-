@@ -155,15 +155,37 @@ body{background:#fff;color:#173b68}.noise,.ambient{display:none}.site-header{bac
 .hero-frame>img{filter:grayscale(1) contrast(1.06)}
 
 
-/* Requested final typography and footer layout refinements */
-body, body * { color:#000 !important; }
-body a, body p, body h1, body h2, body h3, body h4, body span, body small, body strong, body label, body li { color:#000 !important; }
-.btn-primary,.btn-ghost,.hero-badge,.social-icon-link span { color:#000 !important; }
-.footer { background:#f5f7fa !important; color:#000 !important; }
-.footer-grid { display:grid !important; grid-template-columns:1.2fr 1fr 1fr !important; gap:34px !important; }
-.footer-company,.footer-main-nav { display:none !important; }
-.footer-grid .footer-social { margin-top:18px; }
-.footer-social .social-icon-link span { background:#e7edf3 !important; border:1px solid #cbd5df; }
-.footer-bottom { color:#000 !important; }
-@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr !important;}}
-@media(max-width:600px){.footer-grid{grid-template-columns:1fr !important;}}
+
+/* Brand typography: restore the company blue/orange palette with fully opaque, readable text. */
+:root{--text:#173b68;--muted:#526579;--accent:#e66a24;--accent2:#173b68}
+body{color:#173b68;background:#fff}
+body,body *{opacity:1}
+body p,body li,body label,body small{color:#42566d}
+body h1,body h2,body h3,body h4,body strong{color:#173b68}
+.nav-links a,.footer-links a{color:#173b68}
+.nav-links a:hover,.footer-links a:hover{color:#e65a00}
+.brand,.brand-name strong{color:#173b68}
+.brand-name small{color:#e65a00}
+.eyebrow,.date,.page-hero .eyebrow{color:#e65a00}
+.btn-primary{color:#fff!important;background:#173b68;border-color:#173b68}
+.btn-ghost{color:#173b68!important;border-color:#173b68}
+.footer{background:#f5f7fa;color:#173b68}
+.footer h3,.footer strong{color:#173b68!important}
+.footer p,.footer a,.footer-bottom{color:#42566d}
+.footer-grid{display:grid!important;grid-template-columns:1.2fr 1fr 1fr!important;gap:34px!important}
+.footer-company,.footer-main-nav{display:none!important}
+.footer-grid .footer-social{margin-top:18px}
+.footer-social .social-icon-link span{background:#e7edf3;border:1px solid #cbd5df;color:#173b68}
+.melka-project-section,.melka-home-section{background:#f7f9fc}
+.melka-project-card{background:#fff;border:1px solid #dbe4ee;border-radius:18px;padding:clamp(20px,4vw,42px);box-shadow:0 12px 35px rgba(23,59,104,.08)}
+.melka-project-card h2{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:12px 0;color:#173b68}
+.melka-project-card h3{font-size:clamp(22px,3vw,30px);color:#173b68;margin:8px 0 12px}
+.melka-meta{margin:12px 0;color:#42566d!important;font-size:14px}
+.melka-meta strong{color:#173b68!important}
+.melka-description{max-width:1000px;line-height:1.85;color:#42566d!important;margin:12px 0 24px}
+.melka-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.melka-photo-grid figure{margin:0;overflow:hidden;border-radius:12px;background:#edf2f7;border:1px solid #dbe4ee}
+.melka-photo-grid img{display:block;width:100%;height:230px;object-fit:cover}
+.melka-photo-grid figcaption{padding:9px 12px;color:#173b68;font-size:12px;font-weight:700}
+@media(max-width:800px){.melka-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.melka-photo-grid img{height:190px}}
+@media(max-width:520px){.melka-photo-grid{grid-template-columns:1fr}.melka-photo-grid img{height:230px}.footer-grid{grid-template-columns:1fr!important}}
