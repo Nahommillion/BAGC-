@@ -30,39 +30,13 @@
 </section>
 <section class="marquee home-marquee" aria-label="Our services and social links"><div class="marquee-track">{% for service in services %}<span>{{ service.title|e|upper }}</span><span aria-hidden="true"> · </span>{% endfor %}<span>BUILDING CONSTRUCTION</span><span> · </span><span>ROAD WORKS</span><span> · </span><span>CANALS &amp; BRIDGES</span><span> · </span><span>URBAN CORRIDOR DEVELOPMENT</span><span> · </span><span>WATER TREATMENT</span><span> · </span><span>COMMUNITY SERVICES</span><span> · </span><a href="{{ settings.get('social_facebook') or 'https://web.facebook.com/profile.php?id=61584783661599' }}" target="_blank" rel="noopener noreferrer">FACEBOOK</a><span> · </span><a href="{{ settings.get('social_telegram') or 'https://t.me/BirhanuabebeGc' }}" target="_blank" rel="noopener noreferrer">TELEGRAM</a><span> · </span><span>QUALITY · SAFETY · CRAFTSMANSHIP · BIRHANU ABEBE GENERAL CONTRACTOR</span></div></section>
 
-<section class="section-pad melka-home-section"><div class="container"><div class="section-heading split"><div><div class="eyebrow"><span></span> URBAN CORRIDOR WORK</div><h2>Urban Corridor <em>Development.</em></h2></div><p>Integrated streetscape and public-realm works that connect mobility, recreation, greenery and community facilities.</p></div><article class="melka-project-card"><h3>Melka Nono Roadside Corridor Development Project</h3><p class="melka-meta"><strong>Client:</strong> Shaagar City Municipality &nbsp; | &nbsp; <strong>Consultant:</strong> Oromia Engineering Corporation</p><p class="melka-description">The project brings together cycle lanes, pedestrian walkways, cafés, public latrines, an amphitheatre, a fountain, green strips, smart poles, mini and multipurpose sports fields, and commercial shops to create an accessible, lively and welcoming urban environment.</p><div class="melka-photo-grid"><figure><img src="{{ url_for('static', filename='images/melka-nono-1.jpg') }}" alt="Melka Nono urban corridor work photograph 1" loading="lazy"><figcaption>Melka Nono Urban Corridor</figcaption></figure><figure><img src="{{ url_for('static', filename='images/melka-nono-2.jpg') }}" alt="Melka Nono urban corridor work photograph 2" loading="lazy"><figcaption>Melka Nono Urban Corridor</figcaption></figure><figure><img src="{{ url_for('static', filename='images/melka-nono-3.jpg') }}" alt="Melka Nono urban corridor work photograph 3" loading="lazy"><figcaption>Melka Nono Urban Corridor</figcaption></figure><figure><img src="{{ url_for('static', filename='images/melka-nono-4.jpg') }}" alt="Melka Nono urban corridor work photograph 4" loading="lazy"><figcaption>Melka Nono Urban Corridor</figcaption></figure><figure><img src="{{ url_for('static', filename='images/melka-nono-5.jpg') }}" alt="Melka Nono urban corridor work photograph 5" loading="lazy"><figcaption>Melka Nono Urban Corridor</figcaption></figure></div><div class="page-cta"><a class="btn btn-primary" href="{{ url_for('projects_page') }}">View Project Portfolio <span>↗</span></a></div></article></div></section>
 <section class="section-pad company-project-types" id="services">
   <div class="container"><div class="section-heading centered"><div class="eyebrow"><span></span> OUR COMPANY PROJECTS</div><h2>The Project Life Cycle of a <em>Constructed Facility</em></h2><p>We deliver construction and infrastructure services that support communities and national development.</p></div>
     <div class="service-grid service-photo-grid">
-    {% for service in services %}<article class="service-card service-photo-card service-click-card" role="link" tabindex="0" onclick="window.location.href=this.querySelector('a.service-photo').href" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href=this.querySelector('a.service-photo').href}"><a class="service-photo" href="{{ url_for('service_detail', service_id=service.id) }}">{% if service.image_filename %}<img src="{{ url_for('uploaded_file', filename=service.image_filename) }}" alt="{{ service.title }}">{% elif 'urban corridor' in (service.title or '').lower() %}<img src="{{ url_for('static', filename='images/melka-nono-1.jpg') }}" alt="Melka Nono urban corridor works">{% else %}<img src="{{ url_for('static', filename='images/construction.svg' if loop.index in [1,2,3,4] else 'images/hero.svg') }}" alt="{{ service.title }}">{% endif %}</a><h3>{{ service.title }}</h3><p>{{ service.description or 'Professional construction services delivered with quality, safety and responsibility.' }}</p><a href="{{ url_for('service_detail', service_id=service.id) }}">More about →</a></article>{% endfor %}
+    {% for service in services %}<article class="service-card service-photo-card service-click-card" role="link" tabindex="0" onclick="window.location.href=this.querySelector('a.service-photo').href" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href=this.querySelector('a.service-photo').href}"><a class="service-photo" href="{{ url_for('service_detail', service_id=service.id) }}">{% if service.image_filename %}<img src="{{ url_for('uploaded_file', filename=service.image_filename) }}" alt="{{ service.title }}">{% elif 'urban corridor' in (service.title or '').lower() %}<img src="{{ url_for('static', filename='images/hero.svg') }}" alt="Urban corridor development services">{% else %}<img src="{{ url_for('static', filename='images/construction.svg' if loop.index in [1,2,3,4] else 'images/hero.svg') }}" alt="{{ service.title }}">{% endif %}</a><h3>{{ service.title }}</h3><p>{{ service.description or 'Professional construction services delivered with quality, safety and responsibility.' }}</p><a href="{{ url_for('service_detail', service_id=service.id) }}">More about →</a></article>{% endfor %}
     </div>
   </div>
 </section>
-<section class="focus-gallery-section section-pad home-project-gallery">
-  <div class="container">
-    <div class="section-heading split">
-      <div><div class="eyebrow"><span></span> BIRHANU ABEBE GENERAL CONTRACTOR PROJECT PORTFOLIO</div><h2>Our Company <em>Projects.</em></h2></div>
-      <p>Project photographs change automatically. Completed project images uploaded through the admin panel appear here.</p>
-    </div>
-    <div class="focus-gallery hero-carousel" data-carousel aria-label="Completed project photo slideshow">
-      {% if slides %}
-        {% for slide in slides %}
-          <a class="hero-slide {% if loop.first %}active{% endif %}" href="{{ url_for('projects_page', status='Completed') }}">
-            <img src="{{ url_for('uploaded_file', filename=slide.filename) }}" alt="{{ slide.title }}" loading="{% if loop.first %}eager{% else %}lazy{% endif %}">
-            <div class="slide-caption"><span>Completed Project</span><strong>{{ slide.title }}</strong>{% if slide.description %}<p>{{ slide.description }}</p>{% endif %}</div>
-          </a>
-        {% endfor %}
-      {% else %}
-        <div class="hero-slide active"><img src="{{ url_for('static', filename='images/hero.svg') }}" alt="BIRHANU ABEBE GENERAL CONTRACTOR project gallery"><div class="slide-caption"><span>Our work in focus</span><strong>Completed project gallery</strong><p>Upload project photographs and mark the project Completed to display it here.</p></div></div>
-      {% endif %}
-      <button class="carousel-arrow prev" type="button" aria-label="Previous project image">‹</button>
-      <button class="carousel-arrow next" type="button" aria-label="Next project image">›</button>
-      <div class="carousel-dots"></div>
-    </div>
-    <div class="page-cta"><a class="btn btn-ghost" href="{{ url_for('projects_page', status='Completed') }}">View Completed Projects</a></div>
-  </div>
-</section>
-
 <section class="section-pad home-about-section">
   <div class="container two-col">
     <div class="section-heading"><div class="eyebrow"><span></span> ABOUT BIRHANU ABEBE GENERAL CONTRACTOR</div><h2>{{ settings.get('about_heading', 'Welcome to BIRHANU ABEBE GENERAL CONTRACTOR') }}</h2></div>

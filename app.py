@@ -195,12 +195,26 @@ def init_database():
     # Add the Melka Nono corridor portfolio entry once, preserving existing project records.
     corridor_title = "Melka Nono Roadside Corridor Development Project"
     corridor_description = (
-        "The Melka Nono Roadside Corridor Development Project is an urban infrastructure and public-space development initiative commissioned by Shaagar City Municipality, with Oromia Engineering Corporation serving as the consultant. The project is designed to improve pedestrian and cycling accessibility, enhance the urban environment, promote recreation and support community and commercial activities. Its facilities include dedicated cycle lanes and pedestrian walkways, cafes, commercial shops, public latrines, an amphitheatre, a decorative fountain, landscaped green strips, smart streetlight poles, a mini sports field and a multipurpose sports field. By integrating mobility, landscaping, recreation and commercial amenities, the development contributes to a more attractive, functional and welcoming public environment for the local community.\n\nClient: Shaagar City Municipality\nConsultant: Oromia Engineering Corporation"
+        "The Melka Nono Roadside Corridor Development Project is an urban infrastructure and public-realm initiative commissioned by Shaagar City Municipality, with Oromia Engineering Corporation serving as the consultant. The project brings together cycle lanes, pedestrian walkways, cafés, public latrines, an amphitheatre, a fountain, landscaped green strips, smart poles, mini and multipurpose sports fields, and commercial shops. These integrated facilities connect mobility, recreation, greenery and community services to create an accessible, lively and welcoming urban environment."
     )
-    if not db.execute("SELECT 1 FROM projects WHERE title=?", (corridor_title,)).fetchone():
+    corridor_photos = [
+        "photo_2026-12-27_19-46-38.jpg",
+        "photo_2026-12-27_19-46-49.jpg",
+        "photo_2026-12-27_19-46-53.jpg",
+        "photo_2026-12-27_19-46-56.jpg",
+        "photo_2026-12-27_19-47-00.jpg",
+    ]
+    corridor_images_json = json.dumps(corridor_photos)
+    existing_corridor = db.execute("SELECT id FROM projects WHERE title=?", (corridor_title,)).fetchone()
+    if existing_corridor:
+        db.execute(
+            "UPDATE projects SET category=?, description=?, image=?, images_json=?, status='Completed' WHERE id=?",
+            ("Urban Infrastructure", corridor_description, corridor_photos[0], corridor_images_json, existing_corridor["id"])
+        )
+    else:
         db.execute(
             "INSERT INTO projects(title,category,description,image,images_json,status,created_at) VALUES(?,?,?,?,?,?,?)",
-            (corridor_title, "Urban Infrastructure", corridor_description, "", "[]", "Completed", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+            (corridor_title, "Urban Infrastructure", corridor_description, corridor_photos[0], corridor_images_json, "Completed", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
         )
     db.commit()
     db.close()
