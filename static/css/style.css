@@ -189,3 +189,12 @@ body h1,body h2,body h3,body h4,body strong{color:#173b68}
 .melka-photo-grid figcaption{padding:9px 12px;color:#173b68;font-size:12px;font-weight:700}
 @media(max-width:800px){.melka-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.melka-photo-grid img{height:190px}}
 @media(max-width:520px){.melka-photo-grid{grid-template-columns:1fr}.melka-photo-grid img{height:230px}.footer-grid{grid-template-columns:1fr!important}}
+
+/* Project category label and homepage company-project carousel */
+.project-category{display:inline-block;margin-bottom:8px;color:#e65a00;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.home-project-gallery .section-heading h2{color:#123b70}
+.home-project-gallery .section-heading h2 em{color:#e65a00;-webkit-text-fill-color:#e65a00}
+.home-project-gallery .section-heading p{color:#5c6c7d}
+.focus-gallery .hero-slide{display:block;text-decoration:none}
+.focus-gallery .slide-caption strong{color:#fff}
+.focus-gallery .slide-caption p{color:#fff}

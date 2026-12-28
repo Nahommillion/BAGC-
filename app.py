@@ -209,12 +209,12 @@ def init_database():
     if existing_corridor:
         db.execute(
             "UPDATE projects SET category=?, description=?, image=?, images_json=?, status='Completed' WHERE id=?",
-            ("Urban Infrastructure", corridor_description, corridor_photos[0], corridor_images_json, existing_corridor["id"])
+            ("Urban Corridor Developments", corridor_description, corridor_photos[0], corridor_images_json, existing_corridor["id"])
         )
     else:
         db.execute(
             "INSERT INTO projects(title,category,description,image,images_json,status,created_at) VALUES(?,?,?,?,?,?,?)",
-            (corridor_title, "Urban Infrastructure", corridor_description, corridor_photos[0], corridor_images_json, "Completed", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+            (corridor_title, "Urban Corridor Developments", corridor_description, corridor_photos[0], corridor_images_json, "Completed", datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
         )
     db.commit()
     db.close()

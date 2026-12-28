@@ -1,3 +1,29 @@
-{% extends "public_base.html" %}{% block title %}{{ project.title }} | BIRHANU ABEBE GENERAL CONTRACTOR{% endblock %}{% block page_content %}
-<section class="page-hero section-pad"><div class="container"><div class="eyebrow"><span></span> URBAN CORRIDOR WORK</div><h1>Urban Corridor <em>Development.</em></h1><p>Integrated streetscape and public-realm works that connect mobility, recreation, greenery and community facilities.</p><h2 class="project-detail-title">{{ project.title }}</h2><p><strong>Client:</strong> Shaagar City Municipality &nbsp; | &nbsp; <strong>Consultant:</strong> Oromia Engineering Corporation</p><p>{{ project.description or 'Project description will be updated soon.' }}</p></div></section>
-<section class="section-pad"><div class="container"><div class="section-heading"><div class="eyebrow"><span></span> PROJECT PHOTOGRAPHS</div><h2>Completed project <em>gallery</em></h2><p>Photographs of the completed Melka Nono Roadside Corridor Development Project.</p></div><div class="detail-gallery" data-carousel>{% for photo in project.gallery %}<div class="detail-slide {% if loop.first %}active{% endif %}"><img src="{{ url_for('uploaded_file', filename=photo) }}" alt="{{ project.title }} photo {{ loop.index }}"><span>Photo {{ loop.index }} of {{ project.gallery|length }}</span></div>{% else %}<div class="detail-slide active"><img src="{{ url_for('static', filename='images/construction.svg') }}" alt="{{ project.title }}"></div>{% endfor %}<button class="carousel-arrow prev" type="button" aria-label="Previous image">‹</button><button class="carousel-arrow next" type="button" aria-label="Next image">›</button><div class="carousel-dots"></div></div><div class="page-cta"><a class="btn btn-ghost" href="{{ url_for('projects_page', status=project.status or 'All') }}">Back to projects</a></div></div></section>{% endblock %}{% block scripts %}<script src="{{ url_for('static', filename='js/carousel.js') }}"></script>{% endblock %}
+{% extends "public_base.html" %}
+{% block title %}{{ project.title }} | BIRHANU ABEBE GENERAL CONTRACTOR{% endblock %}
+{% block page_content %}
+{% set is_urban_corridor = 'urban corridor' in (project.category or '').lower() or 'melka nono' in (project.title or '').lower() %}
+<section class="page-hero section-pad">
+  <div class="container">
+    <div class="eyebrow"><span></span> {{ project.category or 'PROJECT' }}</div>
+    <h1>{{ project.title }}</h1>
+    <p>{{ project.description or 'Project description will be updated soon.' }}</p>
+    {% if is_urban_corridor %}
+    <p><strong>Client:</strong> Shaagar City Municipality &nbsp; | &nbsp; <strong>Consultant:</strong> Oromia Engineering Corporation</p>
+    <p>This urban corridor development brings together cycle lanes, pedestrian walkways, cafés, public latrines, an amphitheatre, a fountain, landscaped green strips, smart poles, mini and multipurpose sports fields, and commercial shops.</p>
+    {% endif %}
+    <p><strong>Status:</strong> {{ project.status or 'Completed' }}{% if project.gallery %} &nbsp; | &nbsp; <strong>Photographs:</strong> {{ project.gallery|length }}{% endif %}</p>
+  </div>
+</section>
+<section class="section-pad">
+  <div class="container">
+    <div class="section-heading"><div class="eyebrow"><span></span> PROJECT PHOTOGRAPHS</div><h2>Project <em>gallery.</em></h2><p>Photographs uploaded for this project are displayed below.</p></div>
+    <div class="detail-gallery" data-carousel>
+      {% for photo in project.gallery %}<div class="detail-slide {% if loop.first %}active{% endif %}"><img src="{{ url_for('uploaded_file', filename=photo) }}" alt="{{ project.title }} photo {{ loop.index }}"><span>Photo {{ loop.index }} of {{ project.gallery|length }}</span></div>
+      {% else %}<div class="detail-slide active"><img src="{{ url_for('static', filename='images/construction.svg') }}" alt="{{ project.title }}"></div>{% endfor %}
+      <button class="carousel-arrow prev" type="button" aria-label="Previous image">‹</button><button class="carousel-arrow next" type="button" aria-label="Next image">›</button><div class="carousel-dots"></div>
+    </div>
+    <div class="page-cta"><a class="btn btn-ghost" href="{{ url_for('projects_page') }}">Back to projects</a></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/carousel.js') }}"></script>{% endblock %}

@@ -30,11 +30,29 @@
 </section>
 <section class="marquee home-marquee" aria-label="Our services and social links"><div class="marquee-track">{% for service in services %}<span>{{ service.title|e|upper }}</span><span aria-hidden="true"> · </span>{% endfor %}<span>BUILDING CONSTRUCTION</span><span> · </span><span>ROAD WORKS</span><span> · </span><span>CANALS &amp; BRIDGES</span><span> · </span><span>URBAN CORRIDOR DEVELOPMENT</span><span> · </span><span>WATER TREATMENT</span><span> · </span><span>COMMUNITY SERVICES</span><span> · </span><a href="{{ settings.get('social_facebook') or 'https://web.facebook.com/profile.php?id=61584783661599' }}" target="_blank" rel="noopener noreferrer">FACEBOOK</a><span> · </span><a href="{{ settings.get('social_telegram') or 'https://t.me/BirhanuabebeGc' }}" target="_blank" rel="noopener noreferrer">TELEGRAM</a><span> · </span><span>QUALITY · SAFETY · CRAFTSMANSHIP · BIRHANU ABEBE GENERAL CONTRACTOR</span></div></section>
 
-<section class="section-pad company-project-types" id="services">
-  <div class="container"><div class="section-heading centered"><div class="eyebrow"><span></span> OUR COMPANY PROJECTS</div><h2>The Project Life Cycle of a <em>Constructed Facility</em></h2><p>We deliver construction and infrastructure services that support communities and national development.</p></div>
-    <div class="service-grid service-photo-grid">
-    {% for service in services %}<article class="service-card service-photo-card service-click-card" role="link" tabindex="0" onclick="window.location.href=this.querySelector('a.service-photo').href" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href=this.querySelector('a.service-photo').href}"><a class="service-photo" href="{{ url_for('service_detail', service_id=service.id) }}">{% if service.image_filename %}<img src="{{ url_for('uploaded_file', filename=service.image_filename) }}" alt="{{ service.title }}">{% elif 'urban corridor' in (service.title or '').lower() %}<img src="{{ url_for('static', filename='images/hero.svg') }}" alt="Urban corridor development services">{% else %}<img src="{{ url_for('static', filename='images/construction.svg' if loop.index in [1,2,3,4] else 'images/hero.svg') }}" alt="{{ service.title }}">{% endif %}</a><h3>{{ service.title }}</h3><p>{{ service.description or 'Professional construction services delivered with quality, safety and responsibility.' }}</p><a href="{{ url_for('service_detail', service_id=service.id) }}">More about →</a></article>{% endfor %}
+<section class="section-pad home-project-gallery focus-gallery-section" id="company-projects">
+  <div class="container">
+    <div class="section-heading centered">
+      <div class="eyebrow"><span></span> BIRHANU ABEBE GENERAL CONTRACTOR</div>
+      <h2>Our Company <em>Projects.</em></h2>
+      <p>Project photographs change automatically. Completed project images uploaded through the admin panel appear here.</p>
     </div>
+    {% if slides %}
+    <div class="hero-carousel focus-gallery" data-carousel>
+      {% for slide in slides %}
+      <a class="hero-slide {% if loop.first %}active{% endif %}" href="{{ url_for('projects_page') }}" aria-label="View {{ slide.title }}">
+        <img src="{{ url_for('uploaded_file', filename=slide.filename) }}" alt="{{ slide.title }} project photograph" loading="{% if loop.first %}eager{% else %}lazy{% endif %}">
+        <div class="slide-caption"><span>{{ slide.status }} PROJECT</span><strong>{{ slide.title }}</strong><p>{{ slide.description or 'Explore this project and its completed work.' }}</p></div>
+      </a>
+      {% endfor %}
+      <button class="carousel-arrow prev" type="button" aria-label="Previous project photograph">‹</button>
+      <button class="carousel-arrow next" type="button" aria-label="Next project photograph">›</button>
+      <div class="carousel-dots"></div>
+    </div>
+    {% else %}
+    <div class="photo-ribbon-empty"><p>Completed project photographs uploaded through the admin panel will appear here.</p></div>
+    {% endif %}
+    <div class="page-cta"><a class="btn btn-ghost" href="{{ url_for('projects_page') }}">View All Projects</a></div>
   </div>
 </section>
 <section class="section-pad home-about-section">
