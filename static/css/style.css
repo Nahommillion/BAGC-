@@ -202,3 +202,18 @@ body h1,body h2,body h3,body h4,body strong{color:#173b68}
 
 /* Header photo background: use the Melka Nono roadside scene only; preserve all existing navigation and branding. */
 .site-header{background-image:linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.78)),url('../images/roadside-header-bg.jpg')!important;background-size:cover!important;background-position:center 48%!important;background-repeat:no-repeat!important}
+
+/* Image-led service category cards and the company team background. */
+.service-photo-card{padding-bottom:20px}
+.service-photo{position:relative;height:225px;margin:0 0 16px;border-radius:12px 12px 0 0}
+.service-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,24,49,.04) 20%,rgba(5,24,49,.82) 100%)}
+.service-photo img{filter:saturate(1.04);}
+.service-photo-title{position:absolute;z-index:1;left:20px;right:18px;bottom:17px;color:#fff;font-size:21px;font-weight:850;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.service-photo-card p{margin:0 22px 14px;color:#5f6d7b}
+.service-photo-card .service-more-link{display:inline-block;margin:0 22px;color:#e65a00;font-weight:800;text-decoration:none}
+.home-about-section{position:relative;isolation:isolate;background:linear-gradient(90deg,rgba(5,25,52,.84),rgba(5,25,52,.64)),url('../images/about-team-bg.webp') center 43%/cover no-repeat;color:#fff}
+.home-about-section .eyebrow,.home-about-section .section-heading h2,.home-about-section .about-copy,.home-about-section .about-copy p{color:#fff!important}
+.home-about-section .section-heading h2{ text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.home-about-section .about-copy{background:rgba(5,25,52,.38);border:1px solid rgba(255,255,255,.24);border-radius:14px;padding:24px;backdrop-filter:blur(3px)}
+.home-about-section .home-read-more{background:#e65a00;color:#fff;border-color:#e65a00}
+@media(max-width:700px){.service-photo{height:190px}.service-photo-title{font-size:18px}.home-about-section{background-position:center center}}
